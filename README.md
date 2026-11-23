@@ -1,5 +1,7 @@
 # CashFlow
 
+[![CI](https://github.com/Jonqry/cashflow-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/Jonqry/cashflow-fullstack/actions/workflows/ci.yml)
+
 Controle de gastos da casa. Cadastra as pessoas da família, registra receitas e despesas de cada uma e mostra o total por pessoa e o total geral.
 
 ![Tela do CashFlow com três pessoas da família e os totais de receitas, despesas e saldo](docs/cashflow.png)
