@@ -30,3 +30,12 @@ jobs:
           cache-dependency-path: CashFlow.Web/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    # Confere que as duas imagens continuam compilando a cada push
+    runs-on: ubuntu-latest
+    env:
+      JWT_KEY: chave-de-teste-do-ci-com-mais-de-32-caracteres
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

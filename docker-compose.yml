@@ -1,0 +1,27 @@
+# Sobe a API e o front-end juntos: docker compose up --build
+# Antes, crie o arquivo .env na raiz (veja o .env.example).
+
+services:
+  api:
+    build: ./CashFlow.Api
+    ports:
+      - "5041:8080"            # porta do seu computador : porta dentro do container
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Jwt__Key: ${JWT_KEY:?Defina JWT_KEY no arquivo .env (pelo menos 32 caracteres)}
+      Cors__Origens__0: http://localhost:8080
+    volumes:
+      - dados-cashflow:/app/data # o banco SQLite fica fora do container
+
+  web:
+    build:
+      context: ./CashFlow.Web
+      args:
+        VITE_API_URL: http://localhost:5041/api
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  dados-cashflow:

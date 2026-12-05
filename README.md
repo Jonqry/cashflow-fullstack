@@ -11,6 +11,7 @@ Controle de gastos da casa. Cadastra as pessoas da família, registra receitas e
 - **API:** C# com .NET 10 (ASP.NET Core), Entity Framework Core e SQLite
 - **Front-end:** React com TypeScript (Vite), Axios e React Toastify
 - **Testes:** xUnit com `WebApplicationFactory` (a API sobe inteira, com um banco SQLite temporário)
+- **Containers:** Docker com build em duas etapas e Docker Compose
 
 ## Decisões
 
@@ -36,6 +37,19 @@ Usei os riscos do OWASP API Security Top 10 como guia. Os controles principais t
 **Falha que encontrei e corrigi:** o `POST /api/pessoas` recebia a entidade `Pessoa` inteira. Dava para cadastrar alguém de 15 anos já com uma lista de transações do tipo Receita no mesmo JSON, e a regra do menor de idade era ignorada (mass assignment). Agora a API só aceita `nome` e `idade`, e o teste `Mass_assignment_de_transacoes_na_pessoa_e_bloqueado` garante isso.
 
 ## Como rodar
+
+### Com Docker (só precisa do Docker)
+
+```bash
+cp .env.example .env        # no Windows: copy .env.example .env
+docker compose up --build
+```
+
+O front-end abre em http://localhost:8080 e a API responde em http://localhost:5041. O banco SQLite fica no volume `dados-cashflow`, então os dados continuam lá quando o container reinicia. Para apagar tudo, `docker compose down -v`.
+
+Cada parte tem um `Dockerfile` de duas etapas: uma compila (SDK do .NET ou Node) e a outra só roda (runtime do ASP.NET ou Nginx), o que deixa a imagem final menor e sem o código-fonte. A API roda sem ser root, em modo de produção, e não sobe sem a `JWT_KEY` do `.env`. O GitHub Actions confere a cada push que as duas imagens continuam compilando.
+
+### Sem Docker
 
 Precisa do Node.js e do .NET 10 SDK.
 
